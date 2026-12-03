@@ -1,0 +1,12 @@
+Guion del holograma (cada línea corresponde a audio/linea-N.mp3)
+
+1. Bienvenido a mi palacio del Buen Retiro. Soy Felipe IV, rey de las Españas desde 1621.
+2. Mi valido, el conde-duque de Olivares, levantó este palacio a las afueras de Madrid. Y esta es su sala más importante: el Salón de Reinos.
+3. Aquí recibo a los embajadores y celebro las grandes ceremonias. Pero también es teatro: desde ese balcón de hierro, la corte contempla las comedias.
+4. En las paredes largas cuelgan doce victorias de mi reinado, de Breda a Bahía, de Cádiz al Rin, pintadas a la vez por los mejores pintores de mi corte.
+5. Sobre las ventanas, los trabajos de Hércules, de Francisco de Zurbarán. Hércules es el héroe del que mi linaje dice descender.
+6. En los extremos, mi familia a caballo: mis padres, la reina, mi hijo Baltasar Carlos y yo mismo, casi todos de mano de mi pintor, Diego Velázquez.
+7. Y arriba, en la bóveda, los escudos de los veinticuatro reinos que gobierno, de Castilla y Aragón a México y el Perú.
+8. Todo aquí cuenta lo mismo: una monarquía invencible. Toca cualquier obra y descubrirás su historia.
+
+Si cambias el texto, cámbialo también en LINES (src/ui.js), que es lo que se muestra en los subtítulos.

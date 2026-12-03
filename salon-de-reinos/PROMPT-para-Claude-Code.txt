@@ -1,0 +1,9 @@
+Lee CLAUDE.md para entender el proyecto. Es mi trabajo de Historia sobre el Salón de Reinos y quiero dejarlo lo mejor posible antes de entregarlo. Haz esto, en orden:
+
+1. Imágenes reales de los cuadros: descarga de Wikimedia Commons (dominio público) la imagen de cada una de las 26 obras conservadas (usa los enlaces de DL en src/data.js o busca el archivo correcto en Commons). Redúcelas a 1600 px de ancho como máximo, en JPEG de buena calidad, y guárdalas en dist/img/<id>.jpg con el mismo id que en works[]. Modifica src/paint.js para que cada lienzo use la imagen real como textura si existe y, si no, la evocación pintada que hay ahora. Usa también la imagen real en el visor a pantalla completa y en la ficha. «La expulsión de los holandeses de la isla de San Martín» está perdida: déjala como está. Comprueba que cada imagen corresponde de verdad a su cuadro (título, pintor y medidas).
+
+2. Ejecuta python build.py y comprueba que dist/salon-3d.html y dist/index.html funcionan: sirve dist/ en local, ábrelo en el navegador y revisa la consola. Mira que las imágenes cargan, que el holograma de Felipe IV habla, que la ficha solo aparece al tocar una obra y que los enlaces entre el modelo y la guía funcionan.
+
+3. Publica la carpeta dist/ en Netlify (netlify-cli, con un nombre de sitio tipo salon-de-reinos-<algo>) y dame el enlace público.
+
+No cambies el diseño de la sala, el holograma ni los textos de las fichas salvo para corregir errores. Antes de cambiar algo grande, dime qué vas a hacer. Responde siempre en español.

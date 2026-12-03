@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El Salón de Reinos · Guía</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: guía de museo, clara y rigurosa, para el público de una exposición escolar.
+   IDEA: la cartela y el catálogo de una sala: plano numerado de la sala y fichas de cada obra.
+   PICTURE: el plano de planta del Salón con los 27 cuadros, las consolas, las puertas y las ventanas, que enlaza con cada ficha.
+   COLOUR and TYPE: blanco y arabesco dorado de la propia sala, tinta oscura, rojo de gules como acento; Cinzel + Source Sans 3.
+   LAYOUT: cabecera con plano, índice de secciones, fichas en una columna legible, escudos en rejilla. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15110d);--ink:light-dark(#1d1a16,#efe7d6);--mute:light-dark(#5e5548,#b9ad96);--gold:light-dark(#a07a2c,#d6b064);--red:light-dark(#9a2323,#e0645a);--line:light-dark(#e6dcc8,#3a3126);--soft:light-dark(#faf6ee,#1d1813)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--red)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.col{max-width:720px}
+h1{font:700 clamp(34px,6vw,52px)/1.05 Cinzel,Georgia,serif;margin:0 0 10px;text-wrap:balance}
+h2{font:700 clamp(26px,4vw,34px)/1.1 Cinzel,Georgia,serif;margin:0 0 8px;text-wrap:balance}
+h3{font:700 22px/1.2 Cinzel,Georgia,serif;margin:0 0 4px;text-wrap:balance}
+h4{font:600 16px/1.3 "Source Sans 3",sans-serif;color:var(--gold);margin:18px 0 2px}
+p{margin:0 0 10px}
+.kick{color:var(--gold);font-size:14px;margin:0 0 4px}
+.lead{font-size:19px;line-height:1.5}
+.meta{color:var(--mute);font-size:15px}
+.note{color:var(--mute);font-size:15px;border-left:3px solid var(--line);padding-left:12px;margin-top:12px}
+header.hero{border-bottom:1px solid var(--line);background:var(--soft)}
+.heroGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+@media(min-width:900px){.heroGrid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center}}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+@media(min-width:600px){.facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.facts div{border-top:2px solid var(--gold);padding-top:6px}
+.facts b{display:block;font:700 21px/1.1 Cinzel,Georgia,serif;white-space:nowrap}
+.facts span{font-size:14px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:600}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.plan{position:relative;width:100%}
+.plan svg{width:100%;height:auto;display:block}
+.plan text{font:600 19px "Source Sans 3",sans-serif}
+.plan a:focus-visible rect,.plan a:hover rect{stroke:var(--red);stroke-width:3}
+.cap{font-size:14px;color:var(--mute);margin-top:6px}
+nav.toc{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1100px;margin:0 auto}
+nav.toc a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;font-size:15px;min-height:40px;display:flex;align-items:center}
+nav.toc a:hover{background:var(--soft)}
+section.sec{border-bottom:1px solid var(--line)}
+.entry{padding:26px 0;border-top:1px solid var(--line);scroll-margin-top:70px}
+.entry:first-of-type{border-top:0}
+.entry:target{background:linear-gradient(90deg,color-mix(in srgb,var(--gold) 12%,transparent),transparent 70%)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.links a{font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:44px;display:inline-flex;align-items:center;color:var(--ink)}
+.links a.pri{border-color:var(--red);color:var(--red)}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;margin-right:8px;vertical-align:3px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.arm{scroll-margin-top:70px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--soft)}
+.arm canvas{display:block;width:70%;max-width:150px;margin:0 auto 8px;height:auto}
+.arm h3{font-size:16px;text-align:center}
+.arm p{font-size:14px;margin:6px 0 0}
+.arm .n{color:var(--mute);font-size:13px}
+ol.src{padding-left:20px}ol.src li{margin-bottom:6px}
+footer{color:var(--mute);font-size:14px}
+html{scroll-padding-top:72px}
+</style>
+</head>
+<body>
+<header class="hero band"><div class="wrap heroGrid">
+  <div>
+    <p class="kick">Proyecto «De los RRCC a los Borbones» · Guía de la sala</p>
+    <h1>El Salón de Reinos</h1>
+    <p class="lead">El salón del trono que Felipe IV y el conde-duque de Olivares levantaron en el Palacio del Buen Retiro de Madrid entre 1630 y 1635: una sala entera pensada para proclamar el poder de la Monarquía Hispánica.</p>
+    <div class="facts">
+      <div><b>34,6 × 10 m</b><span>planta, con 8 m de alto</span></div>
+      <div><b>27</b><span>cuadros de Velázquez, Zurbarán, Maíno…</span></div>
+      <div><b>24</b><span>escudos de reinos en la bóveda</span></div>
+      <div><b>20</b><span>ventanas, 10 abajo y 10 arriba</span></div>
+    </div>
+    <p style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="__MODEL__">Recorrer la sala en 3D</a><a class="btn sec" href="#escudos">Ver los 24 escudos</a></p>
+  </div>
+  <figure class="plan" style="margin:0"><div id="plan"></div><figcaption class="cap">Plano de la sala (orientativo). Toca un número para ir a la ficha de cada obra.</figcaption></figure>
+</div></header>
+<nav class="toc" aria-label="Secciones"><div class="scroll">
+  <a href="#sala">La sala</a><a href="#retratos">Retratos</a><a href="#batallas">Batallas</a><a href="#hercules">Hércules</a><a href="#escudos">Escudos</a><a href="#mobiliario">Mobiliario</a><a href="#epilogo">Epílogo</a><a href="#fuentes">Fuentes</a>
+</div></nav>
+<main>
+  <section class="sec band" id="sala"><div class="wrap col" id="salaBody"></div></section>
+  <section class="sec band" id="retratos"><div class="wrap col"><h2>Los retratos ecuestres</h2><p class="lead">En los testeros, a ambos lados de las puertas, cinco retratos a caballo de Velázquez mostraban tres generaciones de la dinastía.</p><div id="retratosBody"></div></div></section>
+  <section class="sec band" id="batallas"><div class="wrap col"><h2>Las doce batallas</h2><p class="lead">Bajo el balcón, entre las ventanas, doce grandes lienzos celebraban las victorias de los primeros años del reinado (1622-1633). El orden sigue la reconstrucción de José Álvarez Lopera.</p><div id="batallasBody"></div></div></section>
+  <section class="sec band" id="hercules"><div class="wrap col"><h2>Los trabajos de Hércules</h2><p class="lead">Sobre las ventanas bajas, diez lienzos de Zurbarán equiparaban las hazañas del héroe, tenido por antepasado mítico de los reyes de España, con las del monarca.</p><div id="herculesBody"></div></div></section>
+  <section class="sec band" id="escudos"><div class="wrap"><div class="col" id="escudosIntro"></div><div class="grid" id="escudosGrid"></div></div></section>
+  <section class="sec band" id="mobiliario"><div class="wrap col" id="mobBody"></div></section>
+  <section class="sec band" id="epilogo"><div class="wrap col" id="epiBody"></div></section>
+  <section class="band" id="fuentes"><div class="wrap col"><h2>Fuentes y bibliografía</h2><ol class="src" id="src"></ol>
+    <p class="note">Esta guía acompaña a una reconstrucción 3D hecha para un trabajo escolar. Los datos proceden de las fuentes citadas; la posición exacta de cada lienzo en su pared y algunos detalles del mobiliario son aproximados.</p></div></section>
+</main>
+<footer class="band"><div class="wrap">Guía del Salón de Reinos · Trabajo de investigación «De los RRCC a los Borbones», 2027.</div></footer>
+<script>
+{
+const MODEL='__MODEL__';
+__DATA__
+__HERALDRY__
+const esc=t=>String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+const $=id=>document.getElementById(id);
+const meta=w=>[w.a,w.f,w.d?`${w.d[0]} × ${w.d[1]} cm`:'',w.hoy||'Museo del Prado'].filter(Boolean).join(' · ');
+const secs=s=>s.map(([h,p])=>`<h4>${esc(h)}</h4><p>${esc(p)}</p>`).join('');
+const num={};let n=0;
+const entry=(w,id)=>{const k=++n;num[id]=k;const L=DL[id];return `<article class="entry" id="${id}"><p class="kick">${esc(w.kk)}</p><h3><span class="num">${k}</span>${esc(w.t)}</h3><p class="meta">${esc(meta(w))}</p><p class="lead">${esc(w.lead)}</p>${secs(w.s)}
+  <div class="links">${L?`<a class="pri" href="${esc(encodeURI(L))}">Ver la obra original</a>`:''}<a href="${MODEL}#${id}">Verla en la sala 3D</a></div></article>`};
+const card=(o,id,h)=>`<article class="entry" id="${id}">${h?`<h2>${esc(o.t)}</h2>`:`<p class="kick">${esc(o.kk)}</p><h3>${esc(o.t)}</h3>`}<p class="lead">${esc(o.lead)}</p>${secs(o.s)}${o.n?`<p class="note">${esc(o.n)}</p>`:''}<div class="links"><a href="${MODEL}#${id}">Verlo en la sala 3D</a></div></article>`;
+$('salaBody').innerHTML=card({...INTRO,t:'La sala',s:INTRO.s.filter(x=>x[0]!=='Cómo moverte'),lead:'Todo lo que había en ella formaba un único mensaje político.'},'intro',1);
+const W=id=>works.find(w=>w.id===id);
+$('retratosBody').innerHTML=['felipe4','isabel','baltasar','felipe3','margarita'].map(id=>entry(W(id),id)).join('');
+$('batallasBody').innerHTML=['sanmartin','rheinfelden','brisach','constanza','puertorico','sancristobal','bahia','genova','fleurus','juliers','breda','cadiz'].map(id=>entry(W(id),id)).join('');
+$('herculesBody').innerHTML=['h1','h2','h3','h4','h5','h6','h7','h8','h9','h10'].map(id=>entry(W(id),id)).join('');
+$('escudosIntro').innerHTML=`<h2>Los 24 escudos de la bóveda</h2><p class="lead">${esc(VAULT.lead)}</p>${secs(VAULT.s)}<p class="note">Los escudos se han dibujado a partir del blasón histórico de cada reino; donde los armoriales de la época no coinciden, se indica debajo. El orden en la bóveda es aproximado.</p><div class="links"><a href="${MODEL}#boveda">Verlos en la sala 3D</a></div>`;
+const g=$('escudosGrid');for(const[id,name,bl,note]of ESCUDOS){const d=document.createElement('article');d.className='arm';d.id='escudo-'+id;const c=drawShield(id,300);c.setAttribute('role','img');c.setAttribute('aria-label','Escudo: '+name);d.appendChild(c);
+  d.insertAdjacentHTML('beforeend',`<h3>${esc(name)}</h3><p>${esc(bl)}</p>${note?`<p class="n">${esc(note)}</p>`:''}`);g.appendChild(d)}
+$('mobBody').innerHTML=`<h2>Mobiliario y arquitectura</h2>`+card(MESAS,'mesas')+card(BALCON,'balcon');
+$('epiBody').innerHTML=card(OUTRO,'epilogo',1);
+const SRC=[['Museo del Prado, Enciclopedia: «Salón de Reinos»','https://www.museodelprado.es/aprende/enciclopedia/voz/salon-de-reinos/03fd727a-703a-4032-9df6-92a045c76be5'],
+ ['Wikipedia: «Salón de Reinos»','https://es.wikipedia.org/wiki/Sal%C3%B3n_de_Reinos'],
+ ['Memoria de Madrid: «Salón de Reinos del Palacio del Buen Retiro»','https://www.memoriademadrid.es/buscador.php?accion=VerFicha&id=5458&num_id=2&num_total=68'],
+ ['Instituto Cervantes: «Salón de Reinos en realidad virtual»','https://cvc.cervantes.es/actcult/salon_reinos/cast/fichas/salon1.htm'],
+ ['esMadrid: «Salón de Reinos del Palacio del Buen Retiro»','https://www.esmadrid.com/informacion-turistica/salon-de-reinos-del-palacio-del-buen-retiro'],
+ ['Revive Madrid: «Salón de Reinos» (la Unión de Armas)','https://www.revivemadrid.com/espacios-emblematicos/salon-de-reinos'],
+ ['F. Castrillo Mazeres, «El Salón de Reinos y la monarquía militar de los Austrias»','https://revistas.ucm.es/index.php/MILT/article/download/MILT9090110043A/3501/4428'],
+ ['«Las armas del reino de Toledo», Dialnet','https://dialnet.unirioja.es/descarga/articulo/7510239.pdf'],
+ ['Xunta de Galicia: el escudo de Galicia','https://www.xunta.gal/es/o-escudo'],
+ ['«Un escudo eucarístico» (las cruces del escudo de Galicia en el siglo XVII)','https://es.catholic.net/op/articulos/720/cat/1050/un-escudo-eucaristico.html'],
+ ['Escudo del Reino de Jaén (Wikimedia)','https://en.wikipedia.org/wiki/File:Coat_of_Arms_of_the_Realm_of_Jaen.svg'],
+ ['Fichas de cada obra en el Museo del Prado y Wikimedia Commons','https://www.museodelprado.es/coleccion']];
+$('src').innerHTML=SRC.map(([t,u])=>`<li><a href="${esc(u)}">${esc(t)}</a></li>`).join('')+
+ `<li>Jonathan Brown y John H. Elliott, <i>Un palacio para el rey. El Buen Retiro y la corte de Felipe IV</i>, Taurus, 2003.</li><li>John H. Elliott, «Historia y mito en el Salón de Reinos», 2003.</li><li>Catálogo <i>El Palacio del Rey Planeta. Felipe IV y el Buen Retiro</i>, Museo del Prado, 2005.</li>`;
+
+/* plano de planta */
+{const L=34.6,HW=5,PW=3.82,WW=1.6,G=(L-6*PW-5*WW)/12;const xs=[];let x=-L/2+G;for(let i=0;i<11;i++){const w=i%2?WW:PW;xs.push(x+w/2);x+=w+G}
+ const bX=xs.filter((_,i)=>i%2===0),wX=xs.filter((_,i)=>i%2===1);const S=26,PX=v=>(v+L/2)*S+40,PY=v=>(v+HW)*S+40,VW=L*S+80,VH=2*HW*S+80;
+ const N=['sanmartin','rheinfelden','brisach','constanza','puertorico','sancristobal'],So=['bahia','genova','fleurus','juliers','breda','cadiz'];
+ let s=`<svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="Plano del Salón de Reinos con la posición de los cuadros"><rect x="40" y="40" width="${L*S}" height="${2*HW*S}" fill="none" stroke="currentColor" stroke-width="6"/>`;
+ s+=`<rect x="44" y="44" width="${L*S-8}" height="${2*HW*S-8}" fill="color-mix(in srgb,var(--gold) 8%,transparent)"/>`;
+ for(const wx of wX)for(const y of[40,40+2*HW*S]){s+=`<rect x="${PX(wx)-WW*S/2}" y="${y-5}" width="${WW*S}" height="10" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/>`}
+ for(const xx of[40,40+L*S])s+=`<rect x="${xx-5}" y="${PY(-1)}" width="10" height="${2*S}" fill="var(--bg)" stroke="currentColor"/>`;
+ const mark=(id,cx,cy,w,h)=>`<a href="#${id}"><rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="3" fill="var(--gold)" stroke="none"/><text x="${cx}" y="${cy+6.5}" text-anchor="middle" fill="#1d1a16">${num[id]}</text></a>`;
+ N.forEach((id,i)=>{s+=mark(id,PX(bX[5-i]),40+22,PW*S*.9,28)});So.forEach((id,i)=>{s+=mark(id,PX(bX[i]),40+2*HW*S-22,PW*S*.9,28)});
+ ['h1','h2','h3','h4','h5'].forEach((id,i)=>{s+=mark(id,PX(wX[4-i]),40+58,WW*S*.9,26)});['h6','h7','h8','h9','h10'].forEach((id,i)=>{s+=mark(id,PX(wX[i]),40+2*HW*S-58,WW*S*.9,26)});
+ s+=mark('felipe4',40+L*S-22,PY(-3.3),28,3.1*S)+mark('isabel',40+L*S-22,PY(3.3),28,3.1*S)+mark('baltasar',40+L*S-56,PY(0),28,1.7*S);
+ s+=mark('margarita',40+22,PY(-3.3),28,3.1*S)+mark('felipe3',40+22,PY(3.3),28,3.1*S);
+ s+=`<text x="${40+L*S-80}" y="${PY(0)+6}" text-anchor="end" fill="currentColor">Puerta este</text><text x="${76}" y="${PY(0)+6}" fill="currentColor">Puerta oeste</text><text x="${VW/2}" y="${PY(0)+6}" text-anchor="middle" fill="currentColor" opacity=".7">34,6 × 10 m</text></svg>`;
+ $('plan').innerHTML=s}
+const go=()=>{const h=location.hash.slice(1);if(!h)return;const el=document.getElementById(h);if(el)el.scrollIntoView()};addEventListener('hashchange',go);setTimeout(go,60);
+}
+</script>
+</body>
+</html>
