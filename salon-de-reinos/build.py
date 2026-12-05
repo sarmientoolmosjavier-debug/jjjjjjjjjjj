@@ -14,7 +14,7 @@ def strip_css(h):
     return re.sub(r'<style>.*?</style>', lambda s: re.sub(r'/\*.*?\*/', '', s.group(0), flags=re.S), h, flags=re.S)
 
 model = '\n'.join([rd('src/head.html') + rd('src/data.js'), rd('src/heraldry.js'), rd('src/engine.js'),
-                   rd('src/paint.js'), rd('src/holo.js'), rd('src/epochs.js'), rd('src/voice.js'), rd('src/ui.js')])
+                   rd('src/paint.js'), rd('src/holo.js'), rd('src/epochs.js'), rd('src/mapdata.js'), rd('src/map.js'), rd('src/voice.js'), rd('src/ui.js')])
 model = re.sub(r"const WEB='[^']*'", "const WEB='index.html'", model)
 guide = rd('web/template.html').replace('__MODEL__', 'salon-3d.html').replace('__DATA__', rd('src/data.js')).replace('__HERALDRY__', rd('src/heraldry.js'))
 (R / 'dist').mkdir(exist_ok=True)

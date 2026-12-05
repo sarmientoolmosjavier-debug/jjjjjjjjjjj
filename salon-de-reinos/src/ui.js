@@ -28,7 +28,7 @@ function toAir(){st.mode='air';const port=innerWidth<innerHeight;st.az=port?1.25
 function toWork(i){const w=works[i];st.mode='walk';const d=Math.min(8.4,Math.max(3.6,Math.max(w.w,w.h)*1.6+1.6));
   const p=clampIn(w.center.clone().addScaledVector(w.n,d));p.y=EYE;fly(p,angTo(p,w.center));setBtns()}
 let cur=0,introDur=4200;
-function toStop(k,card=true){if(ERA!==0)setEra(0,true);cur=(k+stops.length)%stops.length;const s=stops[cur];
+function toStop(k,card=true){if(ERA!==0)setEra(0,true);mapOff();cur=(k+stops.length)%stops.length;const s=stops[cur];if(s.type!=='vault')SHSEL=null;
   if(s.type==='work')toWork(s.i);
   else if(s.type==='intro'){st.mode='walk';fly(new THREE.Vector3(L/2-2.4,EYE,0),{yaw:Math.PI/2,pitch:card?.08:-.04},introDur||undefined);introDur=0;setBtns()}
   else if(s.type==='mesas'){st.mode='walk';const x=battleX[2],p=new THREE.Vector3(x+2.2,1.45,-HW+3.1);fly(p,angTo(p,new THREE.Vector3(x,.75,-HW+.5)));setBtns()}
@@ -41,10 +41,10 @@ function toStop(k,card=true){if(ERA!==0)setEra(0,true);cur=(k+stops.length)%stop
 function show(){const s=stops[cur],d=info(s),c=$('card');c.hidden=false;$('hint').style.opacity=0;
   $('kk').textContent=d.kk;$('ct').textContent=d.t;$('cm').textContent=s.type==='work'?meta(d):d.m;$('cl').textContent=d.lead;
   $('big').style.display=s.type==='work'?'':'none';{const dd=s.type==='work'&&DETAILS[works[s.i].id];$('big').textContent=dd?'Lupa · '+dd.length+' detalles':'Ver en grande';$('big').classList.toggle('lupa',!!dd)}$('web').href=WEB+'#'+webHash(s);try{history.replaceState(null,'','#'+hid(s))}catch(e){}
-  $('pos').textContent=(cur+1)+' / '+stops.length;frame()}
+  mapBtnFor(s);$('pos').textContent=(cur+1)+' / '+stops.length;frame()}
 function hideCard(){$('card').hidden=true;frame()}
 let offT=0,offC=0;
-function frame(){const c=$('card'),sb=$('subs'),h=c.hidden?0:c.getBoundingClientRect().height,hs=sb.hidden?0:sb.getBoundingClientRect().height;offT=!c.hidden?(h+74)*.45:hs?(hs+84)*.4:0;
+function frame(){const c=$('card'),sb=$('subs'),mp=$('mapp'),h=c.hidden?0:c.getBoundingClientRect().height,hs=sb.hidden?0:sb.getBoundingClientRect().height,hm=mp.hidden||innerWidth>=900?0:mp.getBoundingClientRect().height;offT=!c.hidden?(h+74)*.45:hm?(hm+76)*.5:hs?(hs+84)*.4:0;
   const j=$('joy');j.hidden=!(st.mode==='walk'&&c.hidden&&$('subs').hidden);j.style.bottom=`calc(${Math.round((c.hidden?0:h+12)+74)}px + env(safe-area-inset-bottom) + var(--nlb,0px))`}
 function setBtns(){$('bAir').classList.toggle('on',st.mode==='air');$('bTour').classList.toggle('on',st.mode!=='air');frame()}
 $('next').onclick=()=>toStop(cur+1);$('prev').onclick=()=>toStop(cur-1);
@@ -53,7 +53,9 @@ $('bTour').onclick=()=>{closeAll();toStop(cur===stops.length-1?0:cur)};
 $('bAir').onclick=()=>{closeAll();hideCard();toAir()};
 $('bList').onclick=()=>{const l=$('list');const o=l.hidden;closeAll();l.hidden=!o};
 $('lclose').onclick=()=>{$('list').hidden=true};
-function closeAll(){$('epo').hidden=true;$('list').hidden=true;$('sheet').hidden=true;$('viewer').hidden=true}
+$('bMapa').onclick=openMap;$('mpx').onclick=closeMap;
+addEventListener('resize',()=>{if(MAP.on&&MAP.sel&&(innerWidth<innerHeight?'P':'L')!==MAP.sel.orient)openMap()});
+function closeAll(){if(MAP.on){mapOff();toStop(MAP.back,false)}$('epo').hidden=true;$('list').hidden=true;$('sheet').hidden=true;$('viewer').hidden=true}
 {let sx=0,sy=0,on=false;const c=$('card');
  c.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;on=true;sx=e.clientX;sy=e.clientY});
  c.addEventListener('pointerup',e=>{if(!on)return;on=false;const dx=e.clientX-sx,dy=e.clientY-sy;
@@ -141,9 +143,10 @@ const up=e=>{ptr.delete(e.pointerId);if(ptr.size<2)pinch=0;if(performance.now()-
   if(down&&down.moved<8&&performance.now()-down.t<500)tap(e.clientX,e.clientY);down=null};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{ptr.delete(e.pointerId);down=null;pinch=0});
 cv.addEventListener('wheel',e=>{e.preventDefault();if(st.mode==='air')st.dist=Math.max(14,Math.min(55,st.dist*(1+e.deltaY*.001)));else{const f=new THREE.Vector3(-Math.sin(st.yaw),0,-Math.cos(st.yaw));clampIn(cam.position.addScaledVector(f,-e.deltaY*.01))}},{passive:false});
-function tap(x,y){v2.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCamera(v2,cam);
+function tap(x,y){if(MAP.on)return;v2.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCamera(v2,cam);
   const vis=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};const hit=ray.intersectObjects([...(ERA?EPINS.filter(p=>p.visible):[]),...targets,HOLO.op>.3?holoHit:projector,floor],false).find(h=>vis(h.object)||h.object===holoHit);
   if(hit&&hit.object.userData.ei){showEraInfo(hit.object.userData.ei);return}if(!hit)return;
+  if(hit.object.userData.shield){SHSEL=hit.object.userData.shield;toStop(stops.findIndex(s=>s.type==='vault'));SHSEL=hit.object.userData.shield;mapBtnFor(stops[cur]);return}
   if(hit.object.userData.place==='holo'){hideCard();playIntro();return}
   if(hit.object.userData.place){const k=stops.findIndex(s=>s.type===hit.object.userData.place);if(k>=0)toStop(k);return}
   if(hit.object.userData.i!==undefined){const k=stops.findIndex(s=>s.i===hit.object.userData.i);
@@ -170,12 +173,12 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-tPrev)
   else{
     if(!ptr.size&&(Math.abs(inert.x)>.05||Math.abs(inert.y)>.05)){look(inert.x,inert.y);inert.x*=.9;inert.y*=.9}
     if(st.mode==='air'){cam.position.copy(orbitPos());const a=angTo(cam.position,CEN);st.yaw=a.yaw;st.pitch=a.pitch}
-    else{let fx=-mv.y+(keys.w?1:0)-(keys.s?1:0),sx=(keys.d?1:0)-(keys.a?1:0);
+    else if(st.mode==='walk'){let fx=-mv.y+(keys.w?1:0)-(keys.s?1:0),sx=(keys.d?1:0)-(keys.a?1:0);
       if(Math.abs(fx)>.08||Math.abs(sx)>.08){const sp=3.2*dt;const f=new THREE.Vector3(-Math.sin(st.yaw),0,-Math.cos(st.yaw)),r=new THREE.Vector3(Math.cos(st.yaw),0,-Math.sin(st.yaw));
         cam.position.addScaledVector(f,fx*sp).addScaledVector(r,sx*sp);clampIn(cam.position);cam.position.y=EYE}
       if(Math.abs(mv.x)>.08)st.yaw-=mv.x*dt*1.7}}
-  if(Math.abs(offT-offC)>.5){offC+=(offT-offC)*.15;cam.setViewOffset(innerWidth,innerHeight,0,Math.round(offC),innerWidth,innerHeight)}
-  holoTick(now,dt);if(epBuilt){epochTick(now);cerTick(now)}dust.position.y=Math.sin(now*.0003)*.15;dust.position.x=Math.sin(now*.0002)*.3;
+  if(!MV.act&&Math.abs(offT-offC)>.5){offC+=(offT-offC)*.15;cam.setViewOffset(innerWidth,innerHeight,0,Math.round(offC),innerWidth,innerHeight)}
+  holoTick(now,dt);mapTick(now);if(epBuilt){epochTick(now);cerTick(now)}dust.position.y=Math.sin(now*.0003)*.15;dust.position.x=Math.sin(now*.0002)*.3;
   cam.rotation.set(st.pitch,st.yaw,0);R.render(S,cam)}
 
 addEventListener('resize',()=>{frame();offC=-1});
