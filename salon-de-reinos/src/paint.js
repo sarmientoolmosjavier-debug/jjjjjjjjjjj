@@ -151,7 +151,7 @@ function plaque(w){const c=canv(512,112),g=c.getContext('2d');g.fillStyle='#e9dc
   g.fillText(t,256,50);g.font='22px "Source Sans 3", sans-serif';g.fillStyle='#5a4630';g.fillText(w.a+' · '+w.f,256,86);return c}
 
 const targets=[];
-function build(){works.forEach((w,i)=>{
+let paintObjs=[];function build(){const n0=S.children.length;works.forEach((w,i)=>{
   if(w.slot!==undefined){const arr=w.wall==='N'?[...battleX].reverse():battleX;w.u=arr[w.slot];w.w=w.d?w.d[1]/100:3.6;w.h=w.d?w.d[0]/100:3.0;w.y=1.14+w.h/2}
   if(w.win!==undefined){const arr=w.wall==='N'?[...winX].reverse():winX;w.u=arr[w.win];w.w=1.53;w.h=1.33;w.y=4.98}
   if(w.k==='ecuestre'){w.u=Math.sign(w.u)*3.3;if(w.id==='baltasar'){w.u=0;w.w=1.73;w.h=2.09;w.y=4.62}else{w.w=w.ew||3.15;w.h=w.eh||3.03;w.y=1.1+w.h/2}}
@@ -161,14 +161,4 @@ function build(){works.forEach((w,i)=>{
   w.mesh=pm;fo.userData.i=fi.userData.i=pm.userData.i=i;targets.push(fo,fi,pm);
   if(w.k!=='hercules'&&w.id!=='baltasar'){const pl=put(new THREE.Mesh(new THREE.PlaneGeometry(1.25,.27),std({map:tex(plaque(w)),roughness:.5})),w.wall,w.u+(w.k==='ecuestre'?0:0),w.y-w.h/2-.2,.04);pl.userData.i=i;targets.push(pl)}
   w.center=WALLS[w.wall].at(w.u,w.y,.14);w.n=WALLS[w.wall].n});
-  targets.push(...balcony,...mesas,...shields,vault);loadReal()}
-
-/* ---------- IMÁGENES REALES (img/<id>.jpg, Wikimedia Commons, dominio público) ----------
-   Si la imagen existe, sustituye a la evocación como textura del lienzo; si no carga, se queda la evocación.
-   La imagen se encaja «a cubrir» en el lienzo (sin deformarla) y w.real guarda su ruta para el visor y la ficha. */
-function fitImg(w,im,W){const Hh=Math.round(W*w.h/w.w),c=canv(W,Hh),g=c.getContext('2d'),s=Math.max(W/im.width,Hh/im.height);
-  g.drawImage(im,(W-im.width*s)/2,(Hh-im.height*s)/2,im.width*s,im.height*s);g.getImageData(0,0,1,1);return c}
-function loadReal(){works.forEach(w=>{if(w.k==='perdido')return;const u='img/'+w.id+'.jpg',im=new Image();
-  im.onload=()=>{try{w.realTex=tex(fitImg(w,im,w.k==='hercules'?768:1024))}catch(e){return}
-    w.real=u;if(!w.custom){w.mesh.material.map=w.realTex;w.mesh.material.needsUpdate=true}onReal(w)};
-  im.src=u})}
+  paintObjs=S.children.slice(n0);targets.push(...balcony,...mesas,...shields,vault)}

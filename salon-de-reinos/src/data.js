@@ -207,6 +207,28 @@ const OUTRO={kk:'Epílogo',t:'Lo que el salón no contaba',m:'De los Austrias a 
     ['La llegada de los Borbones','Carlos II dejó el trono a Felipe de Anjou, nieto de Luis XIV, que reinó como Felipe V tras la Guerra de Sucesión. Los cuatro reyes de los muros cortos de esta sala eran antepasados suyos: Luis XIV era hijo de Ana de Austria, hija de Felipe III y Margarita, y estaba casado con María Teresa, hija de Felipe IV e Isabel de Borbón.'],
     ['El destino de las pinturas','Gran parte del palacio quedó destruido durante la Guerra de la Independencia (1808-1814); solo sobrevivieron esta sala y el Casón. Los cuadros se dispersaron y hoy casi todos están en el Prado, donde Las lanzas y los retratos ecuestres de Velázquez se cuentan entre las obras más visitadas. La sala fue Museo del Ejército de 1841 a 2005 y desde 2015 pertenece al Prado, que la rehabilita con un proyecto de Norman Foster y Carlos Rubio para volver a mostrar allí la decoración original.']]};
 
+
+/* ---------- LUPA DEL EXPERTO (x, y: posición aproximada en el lienzo, de 0 a 1) ---------- */
+const DETAILS={
+ breda:[[.53,.57,'La llave','Está en el centro geométrico del cuadro, entre los dos generales. Todo el cuadro gira en torno a este gesto mínimo: la entrega de una ciudad reducida a una llave.'],
+  [.49,.51,'La mano en el hombro','Spínola ha bajado del caballo y apoya la mano en el hombro de Justino de Nassau para que no se arrodille. Es la gran idea de Velázquez: el vencedor trata al vencido como a un igual.'],
+  [.8,.15,'Las lanzas','Las picas de los tercios, alineadas en vertical, forman una especie de muralla. Frente a ellas, los holandeses llevan pocas armas y en desorden. El contraste visual resume quién ha ganado sin necesidad de mostrar la batalla.'],
+  [.97,.45,'¿Un autorretrato?','El hombre con sombrero del extremo derecho, que nos mira, se considera tradicionalmente un autorretrato de Velázquez. Si lo es, el pintor se coloca entre la tropa española, como testigo de una escena que en realidad nunca vio.'],
+  [.15,.46,'El lado holandés','Los soldados holandeses, a la izquierda, tienen actitudes variadas: unos miran, otros conversan. Velázquez los pinta con la misma dignidad que a los españoles, algo poco habitual en la pintura de batallas.'],
+  [.36,.25,'El paisaje de Breda','Al fondo se ve la llanura inundada alrededor de la ciudad y el humo de los incendios. Está pintado con pinceladas muy diluidas, casi como una acuarela, en tonos azules y plateados que Velázquez aprendió de los venecianos.'],
+  [.77,.57,'El caballo de Spínola','La grupa del caballo, vista desde atrás, cierra la escena por la derecha y nos mete dentro del cuadro, como si estuviéramos entre los soldados.']],
+ felipe4:[[.05,.935,'El papel en blanco','En el suelo, abajo a la izquierda, hay un papel doblado: el sitio donde los pintores ponían su firma o una inscripción. Velázquez lo dejó vacío.'],
+  [.3,.85,'Los arrepentimientos','Fíjate en las patas traseras y en la cola: se adivinan formas fantasma de una posición anterior. Velázquez las corrigió sobre la marcha y, con los siglos, la primera versión se ha vuelto a transparentar.'],
+  [.46,.265,'El rey de perfil','El rey mira al frente, sereno, mientras el caballo hace un ejercicio violento. Esa calma es el mensaje: quien domina un caballo encabritado sin esfuerzo sabe gobernar un reino.'],
+  [.88,.66,'Un paisaje hecho de manchas','De cerca, el paisaje son manchas sueltas de verde, azul y ocre; de lejos, se convierten en montes y aire. Es la técnica que, dos siglos después, admirarán los impresionistas.']],
+ baltasar:[[.5,.63,'La barriga del caballo','Parece exageradamente hinchada porque el cuadro estaba pensado para verse desde abajo, colgado sobre una puerta. Desde allí, la deformación desaparecía.'],
+  [.66,.39,'La banda al viento','La banda rosa ondea hacia atrás y refuerza la sensación de galope. Es una mancha de color cálido que destaca sobre los azules fríos del fondo.'],
+  [.84,.45,'La sierra de Guadarrama','Las cumbres nevadas y el cielo frío son de los paisajes más luminosos de Velázquez. Pinta el aire de la sierra madrileña con capas finísimas de color.']],
+ bahia:[[.41,.69,'El herido','Unas mujeres atienden a un soldado herido: una le venda el pecho, otra llora, un niño mira. El grupo recuerda a las imágenes religiosas de la Piedad. Ningún otro cuadro de la sala muestra así el coste humano de la guerra.'],
+  [.86,.36,'El cuadro dentro del cuadro','Un tapiz muestra a Felipe IV coronado de laurel por Minerva y por el conde-duque de Olivares, pisando a la Herejía, la Ira y la Guerra. El rey no estuvo en la batalla: aparece como imagen.'],
+  [.75,.41,'Don Fadrique señala','El general que ganó la batalla señala el tapiz y atribuye la victoria al rey. Los holandeses vencidos se arrodillan ante la imagen, no ante el general.']],
+ cadiz:[[.15,.53,'Girón, sentado','El gobernador Fernando Girón dirige la defensa desde una silla porque estaba enfermo de gota. Zurbarán lo pinta con la solidez de una escultura en madera.'],
+  [.3,.27,'La bahía','Al fondo, el mar abierto con el fuerte del Puntal y los barcos ingleses. El paisaje, amplio y luminoso, contrasta con la quietud del grupo del primer plano.']]};
 /* ---------- ENLACES DE DESCARGA ---------- */
 
 const CM='https://commons.wikimedia.org/wiki/File:',PR='https://www.museodelprado.es/en/the-collection/art-work/';
@@ -237,7 +259,7 @@ const DL={
  h8:PR+'hercules-defeats-king-geryon/0406e0fa-f46d-49bc-9890-fa2fb5425567',
  h9:PR+'hercules-diverting-the-course-of-the-river-alpheus/be66e848-4807-429b-abcf-e5fc38948289',
  h10:PR+'the-death-of-hercules/14368653-6e85-4659-a76f-107cd5b88cf8'};
-/* Archivo de Wikimedia Commons (dominio público) del que sale cada imagen de dist/img/<id>.jpg */
+/* Archivo de Wikimedia Commons (dominio público) del que sale cada imagen de img/<id>.jpg */
 const IMG={
  felipe4:'Retrato_de_Felipe_IV_a_caballo.jpg',
  isabel:'Velázquez_-_Isabel_de_Borbón_(Museo_del_Prado,_1634-35).jpg',

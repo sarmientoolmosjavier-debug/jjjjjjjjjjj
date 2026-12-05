@@ -139,7 +139,7 @@ const shields=[];
    m.userData.place='vault';m.userData.shield=id;S.add(m);shields.push(m)}}
 
 /* luz */
-S.add(new THREE.HemisphereLight(0xfff3dc,0x5a3a22,.45));
+const hemi=new THREE.HemisphereLight(0xfff3dc,0x5a3a22,.45);S.add(hemi);
 const sun=new THREE.DirectionalLight(0xffe2b0,.8);sun.position.set(-6,12,14);S.add(sun);
 const fill=new THREE.DirectionalLight(0xcfdcff,.3);fill.position.set(8,6,-12);S.add(fill);
 

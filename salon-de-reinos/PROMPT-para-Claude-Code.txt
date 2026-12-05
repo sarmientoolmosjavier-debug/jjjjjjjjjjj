@@ -1,9 +1,11 @@
-Lee CLAUDE.md para entender el proyecto. Es mi trabajo de Historia sobre el Salón de Reinos y quiero dejarlo lo mejor posible antes de entregarlo. Haz esto, en orden:
+Lee CLAUDE.md entero antes de empezar: ahí está todo el proyecto (mi trabajo de Historia sobre el Salón de Reinos) y lo que falta. Quiero dejarlo perfecto. Haz los puntos de «Pendiente» en orden:
 
-1. Imágenes reales de los cuadros: descarga de Wikimedia Commons (dominio público) la imagen de cada una de las 26 obras conservadas (usa los enlaces de DL en src/data.js o busca el archivo correcto en Commons). Redúcelas a 1600 px de ancho como máximo, en JPEG de buena calidad, y guárdalas en dist/img/<id>.jpg con el mismo id que en works[]. Modifica src/paint.js para que cada lienzo use la imagen real como textura si existe y, si no, la evocación pintada que hay ahora. Usa también la imagen real en el visor a pantalla completa y en la ficha. «La expulsión de los holandeses de la isla de San Martín» está perdida: déjala como está. Comprueba que cada imagen corresponde de verdad a su cuadro (título, pintor y medidas).
+1. Descarga de Wikimedia Commons las imágenes reales de las 26 obras conservadas y guárdalas como img/<id>.jpg (unos 1600 px de ancho, JPEG de buena calidad). Comprueba que cada imagen corresponde de verdad a su cuadro: título, pintor y medidas.
+2. Con las imágenes ya puestas, ajusta las coordenadas de la lupa (DETAILS en src/data.js) para que cada número caiga justo en su detalle.
+3. Haz que «Entrar en el cuadro» use la imagen original a mayor resolución.
+4. Ejecuta python3 build.py, sirve dist/ en local y pruébalo todo, en ordenador y con ancho de móvil: holograma con voz, fichas, lupa, entrar en el cuadro, las cinco épocas con sus números dorados y los enlaces con la guía. Revisa la consola y corrige cualquier error.
+5. Publica dist/ en Netlify y dame el enlace público.
 
-2. Ejecuta python build.py y comprueba que dist/salon-3d.html y dist/index.html funcionan: sirve dist/ en local, ábrelo en el navegador y revisa la consola. Mira que las imágenes cargan, que el holograma de Felipe IV habla, que la ficha solo aparece al tocar una obra y que los enlaces entre el modelo y la guía funcionan.
-
-3. Publica la carpeta dist/ en Netlify (netlify-cli, con un nombre de sitio tipo salon-de-reinos-<algo>) y dame el enlace público.
+Después, si todo funciona, propónme cómo hacer el punto 6 (holograma de Velázquez, mapa o música) antes de empezarlo.
 
 No cambies el diseño de la sala, el holograma ni los textos de las fichas salvo para corregir errores. Antes de cambiar algo grande, dime qué vas a hacer. Responde siempre en español.
