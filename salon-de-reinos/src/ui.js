@@ -45,7 +45,7 @@ function show(){const s=stops[cur],d=info(s),c=$('card');c.hidden=false;$('hint'
 function hideCard(){$('card').hidden=true;frame()}
 let offT=0,offC=0;
 function frame(){const c=$('card'),sb=$('subs'),h=c.hidden?0:c.getBoundingClientRect().height,hs=sb.hidden?0:sb.getBoundingClientRect().height;offT=!c.hidden?(h+74)*.45:hs?(hs+84)*.4:0;
-  const j=$('joy');j.hidden=!(st.mode==='walk'&&c.hidden&&$('subs').hidden);j.style.bottom=`calc(${Math.round((c.hidden?0:h+12)+74)}px + env(safe-area-inset-bottom))`}
+  const j=$('joy');j.hidden=!(st.mode==='walk'&&c.hidden&&$('subs').hidden);j.style.bottom=`calc(${Math.round((c.hidden?0:h+12)+74)}px + env(safe-area-inset-bottom) + var(--nlb,0px))`}
 function setBtns(){$('bAir').classList.toggle('on',st.mode==='air');$('bTour').classList.toggle('on',st.mode!=='air');frame()}
 $('next').onclick=()=>toStop(cur+1);$('prev').onclick=()=>toStop(cur-1);
 $('x').onclick=hideCard;
@@ -258,6 +258,10 @@ fontsReady.then(()=>{build();requestAnimationFrame(loop);setTimeout(loadBundled,
   $('enter').onclick=()=>{setVoz($('vozOn').checked);if(voz&&VOICE[0]){try{au.src=VOICE[0];au.muted=true;const p=au.play();const un=()=>{au.pause();au.muted=false;au.currentTime=0};if(p&&p.then)p.then(un,()=>{au.muted=false});else un()}catch(e){}}if(synth&&voz){try{const w=new SpeechSynthesisUtterance(' ');w.volume=0;synth.speak(w)}catch(e){}}
     $('load').remove();toStop(0,false);setTimeout(playIntro,1800)}});
 }
+// Netlify (plan gratuito) inserta una insignia fija abajo a la derecha: se deja sitio para que no tape la barra.
+{const r=document.documentElement,fit=()=>{const f=document.getElementById('nl-badge-frame'),q=f&&getComputedStyle(f).display!=='none'?f.getBoundingClientRect():null;
+  r.style.setProperty('--nlb',q&&q.height?Math.round(Math.min(90,innerHeight-q.top))+'px':'0px')};
+ new MutationObserver(fit).observe(document.body,{childList:true,subtree:false,attributes:false});addEventListener('resize',fit);setInterval(fit,3000)}
 </script>
 </body>
 </html>
