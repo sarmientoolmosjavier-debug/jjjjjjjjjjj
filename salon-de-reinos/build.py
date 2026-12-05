@@ -1,4 +1,4 @@
-"""Genera dist/salon-3d.html (modelo 3D) y dist/index.html (guía web) a partir de src/ y web/.
+"""Genera la sala 3D en dist/index.html (y una copia en dist/salon-3d.html, para los enlaces antiguos) a partir de src/.
 Uso: python build.py   (Python 3, sin dependencias)"""
 import re, base64, pathlib, shutil
 R = pathlib.Path(__file__).parent
@@ -15,12 +15,10 @@ def strip_css(h):
 
 model = '\n'.join([rd('src/head.html') + rd('src/data.js'), rd('src/heraldry.js'), rd('src/engine.js'),
                    rd('src/paint.js'), rd('src/holo.js'), rd('src/epochs.js'), rd('src/mapdata.js'), rd('src/map.js'), rd('src/voice.js'), rd('src/ui.js')])
-model = re.sub(r"const WEB='[^']*'", "const WEB='index.html'", model)
-guide = rd('web/template.html').replace('__MODEL__', 'salon-3d.html').replace('__DATA__', rd('src/data.js')).replace('__HERALDRY__', rd('src/heraldry.js'))
 (R / 'dist').mkdir(exist_ok=True)
 (R / 'dist/salon-3d.html').write_text(strip_css(model), encoding='utf-8')
-(R / 'dist/index.html').write_text(strip_css(guide), encoding='utf-8')
+(R / 'dist/index.html').write_text(strip_css(model), encoding='utf-8')  # la portada es la propia sala
 # imágenes reales: img/<id>.jpg -> dist/img/<id>.jpg (el modelo las carga solo si existen)
 if (R / 'img').is_dir():
     shutil.copytree(R / 'img', R / 'dist/img', dirs_exist_ok=True)
-print('OK -> dist/salon-3d.html, dist/index.html')
+print('OK -> dist/index.html (= dist/salon-3d.html)')

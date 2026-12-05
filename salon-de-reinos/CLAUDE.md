@@ -8,7 +8,7 @@ Trabajo de Historia (entrega: 12 de febrero de 2027). Lo evalúa el profesor sol
 python3 build.py
 ```
 
-Genera `dist/salon-3d.html` (modelo 3D) y `dist/index.html` (guía web), enlazados entre sí con rutas relativas, y copia `img/` a `dist/img/`. **No edites `dist/` a mano**: edita `src/`, `web/` o `img/` y vuelve a generar.
+Genera la sala 3D en `dist/index.html` (con una copia idéntica en `dist/salon-3d.html` para enlaces antiguos) y copia `img/` a `dist/img/`. **No edites `dist/` a mano**: edita `src/`, `web/` o `img/` y vuelve a generar.
 
 Probar en local: `cd dist && python3 -m http.server 8000` y abrir http://localhost:8000/salon-3d.html (hace falta internet para cargar Three.js desde cdnjs). Las imágenes de `img/` solo cargan servidas por http, no abriendo el archivo con doble clic.
 
@@ -22,7 +22,7 @@ Publicar: `npx netlify-cli deploy --dir=dist --prod`, o arrastrar `dist/` a app.
 - **Lupa del experto**: en Las lanzas, Felipe IV, Baltasar Carlos, Bahía y Cádiz, puntos numerados sobre el cuadro con explicación; el visor se acerca a cada detalle.
 - **Entrar en el cuadro**: vista a pantalla completa con capas de profundidad (paralaje con ratón o giroscopio) que recorre sola los detalles.
 - **Máquina del tiempo** (botón «Épocas»): 1635 (sala original), 1638 (noche de ceremonia con velas, estrado, dosel, trono y la corte en hologramas), 1808 (ocupación francesa: lienzos apilados, vivac con hoguera, ventanas tapiadas, grietas, escombros, bruma), 1841 (Museo del Ejército: cañones, banderas, armaduras, uniformes, vitrinas, alfombra con cordones, lámparas) y Hoy (obras del Prado: andamios, excavación arqueológica, plataforma elevadora, cartel). Cada época tiene texto y números dorados tocables con detalles.
-- **Guía web** (`web/template.html`): plano interactivo, todas las fichas, los 24 escudos con su blasón, fuentes y bibliografía.
+- **Sin guía web ni subida de imágenes**: se quitaron a petición del autor del trabajo (restaban más que sumaban).
 
 ## Estructura de `src/`
 

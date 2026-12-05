@@ -7,9 +7,7 @@ for(const k of['E','N','W','S']){const ws=works.map((w,i)=>({w,i})).filter(o=>o.
   ws.forEach(o=>stops.push({type:'work',i:o.i,g:grp[k]}))}
 stops.push({type:'mesas',g:'La sala'},{type:'balcon',g:'La sala'},{type:'vault',g:'La sala'},{type:'outro',g:'Epílogo'});
 const info=s=>s.type==='work'?works[s.i]:({intro:INTRO,vault:VAULT,outro:OUTRO,mesas:MESAS,balcon:BALCON})[s.type];
-const WEB='https://claude.ai/artifact/7Y33Jn3wqoX5G7PFYPUZit';
 const hid=s=>s.type==='work'?works[s.i].id:({intro:'intro',mesas:'mesas',balcon:'balcon',vault:'boveda',outro:'epilogo'})[s.type];
-const webHash=s=>s.type==='vault'?'escudos':hid(s);
 const meta=w=>[w.a,w.f,w.d?`${w.d[0]} × ${w.d[1]} cm`:'',w.hoy||PRADO].filter(Boolean).join(' · ');
 
 /* ---------- CÁMARA ---------- */
@@ -40,7 +38,7 @@ function toStop(k,card=true){if(ERA!==0)setEra(0,true);mapOff();cur=(k+stops.len
 /* ---------- FICHA BREVE ---------- */
 function show(){const s=stops[cur],d=info(s),c=$('card');c.hidden=false;$('hint').style.opacity=0;
   $('kk').textContent=d.kk;$('ct').textContent=d.t;$('cm').textContent=s.type==='work'?meta(d):d.m;$('cl').textContent=d.lead;
-  $('big').style.display=s.type==='work'?'':'none';{const dd=s.type==='work'&&DETAILS[works[s.i].id];$('big').textContent=dd?'Lupa · '+dd.length+' detalles':'Ver en grande';$('big').classList.toggle('lupa',!!dd)}$('web').href=WEB+'#'+webHash(s);try{history.replaceState(null,'','#'+hid(s))}catch(e){}
+  $('big').style.display=s.type==='work'?'':'none';{const dd=s.type==='work'&&DETAILS[works[s.i].id];$('big').textContent=dd?'Lupa · '+dd.length+' detalles':'Ver en grande';$('big').classList.toggle('lupa',!!dd)}try{history.replaceState(null,'','#'+hid(s))}catch(e){}
   mapBtnFor(s);$('pos').textContent=(cur+1)+' / '+stops.length;frame()}
 function hideCard(){$('card').hidden=true;frame()}
 let offT=0,offC=0;
@@ -66,12 +64,10 @@ function closeAll(){if(MAP.on){mapOff();toStop(MAP.back,false)}$('epo').hidden=t
 function esc(t){return String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m])}
 function fillSheet(){const s=stops[cur],d=info(s),w=s.type==='work'?d:null;
   $('sk').textContent=d.kk;$('st').textContent=d.t;$('sm').textContent=w?meta(w):d.m;$('sl').textContent=d.lead;
-  $('sweb').href=WEB+'#'+webHash(s);
   $('ss').innerHTML=d.s.map(([h,p])=>`<h3>${esc(h)}</h3><p>${esc(p)}</p>`).join('');
   $('sn').textContent=w?'':(d.n||'');
   const im=$('sthumb');if(w&&w.full){im.src=w.full;im.alt=w.t;im.style.display=''}else if(w&&w.mesh.material.map.image){try{im.src=w.mesh.material.map.image.toDataURL('image/jpeg',.85);im.alt=w.t;im.style.display=''}catch(e){im.style.display='none'}}else im.style.display='none';
-  const L1=w&&DL[w.id];$('sdl').innerHTML=w&&w.k!=='perdido'?`<b>Imagen real del cuadro</b><p>${w.real?'La imagen del lienzo es una reproducción de dominio público de Wikimedia Commons. Si prefieres otra versión, descárgala y pulsa «Poner imagen real».':'1) Abre el enlace y descarga o guarda la imagen. 2) Vuelve aquí y pulsa «Poner imagen real».'}</p>${w.real&&IMG[w.id]?`<a class="pri" href="${esc(encodeURI(CM+IMG[w.id]))}" target="_blank" rel="noopener">Ver la imagen en Wikimedia Commons</a>`:''}${L1&&!(w.real&&IMG[w.id]&&L1===CM+IMG[w.id])?`<a class="${w.real?'sec':'pri'}" href="${esc(encodeURI(L1))}" target="_blank" rel="noopener">Descargar desde ${srcName(L1)}</a>`:''}<a class="sec" href="${esc('https://commons.wikimedia.org/w/index.php?search='+encodeURIComponent(w.t.replace(/ \(.*\)| «.*»/,'')+' '+w.a.split(' y ')[0]))}" target="_blank" rel="noopener">Buscar otras versiones</a>`:'';
-  $('sph').style.display=w&&w.k!=='perdido'?'flex':'none';$('unphoto').style.display=w&&w.custom?'':'none';
+  const L1=w&&DL[w.id];$('sdl').innerHTML=w&&w.k!=='perdido'?`<b>Imagen real del cuadro</b><p>${w.real?'La imagen del lienzo es una reproducción de dominio público de Wikimedia Commons.':'Puedes ver la imagen del cuadro en el enlace.'}</p>${w.real&&IMG[w.id]?`<a class="pri" href="${esc(encodeURI(CM+IMG[w.id]))}" target="_blank" rel="noopener">Ver la imagen en Wikimedia Commons</a>`:''}${L1&&!(w.real&&IMG[w.id]&&L1===CM+IMG[w.id])?`<a class="${w.real?'sec':'pri'}" href="${esc(encodeURI(L1))}" target="_blank" rel="noopener">Descargar desde ${srcName(L1)}</a>`:''}<a class="sec" href="${esc('https://commons.wikimedia.org/w/index.php?search='+encodeURIComponent(w.t.replace(/ \(.*\)| «.*»/,'')+' '+w.a.split(' y ')[0]))}" target="_blank" rel="noopener">Buscar otras versiones</a>`:'';
   $('spos').textContent=(cur+1)+' / '+stops.length;$('sheet').scrollTop=0}
 $('more').onclick=()=>{fillSheet();$('sheet').hidden=false;$('sclose').focus()};
 $('sclose').onclick=$('sgo').onclick=()=>{$('sheet').hidden=true};
@@ -110,21 +106,13 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('viewer').hidden)$('vi
  $('li').innerHTML=h;$('li').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('list').hidden=true;toStop(+b.dataset.k)}}
 
 /* ---------- IMÁGENES REALES ---------- */
-let db=null;
-try{const rq=indexedDB.open('salon-reinos',1);rq.onupgradeneeded=()=>rq.result.createObjectStore('img');rq.onsuccess=()=>{db=rq.result;loadSaved()};rq.onerror=()=>{}}catch(e){}
-function loadSaved(){try{const tx=db.transaction('img').objectStore('img').openCursor();tx.onsuccess=()=>{const cu=tx.result;if(!cu)return;const i=works.findIndex(w=>w.id===cu.key);if(i>=0)applyImg(i,cu.value);cu.continue()}}catch(e){}}
-function saveImg(id,b){try{db&&db.transaction('img','readwrite').objectStore('img').put(b,id)}catch(e){}}
-function delImg(id){try{db&&db.transaction('img','readwrite').objectStore('img').delete(id)}catch(e){}}
-/* bundled=true: imagen incluida en img/<id>.jpg (no cuenta como subida por el usuario).
+/* imagen real incluida en img/<id>.jpg.
    w.full guarda la imagen original completa para el visor, la lupa y «entrar en el cuadro». */
-function applyImg(i,b,bundled){const w=works[i],u=URL.createObjectURL(b),im=new Image();im.onload=()=>{
+function applyImg(i,b){const w=works[i],u=URL.createObjectURL(b),im=new Image();im.onload=()=>{
   const W=1024,Hh=Math.round(W*w.h/w.w),c=canv(W,Hh),g=c.getContext('2d'),s=Math.max(W/im.width,Hh/im.height);
   g.drawImage(im,(W-im.width*s)/2,(Hh-im.height*s)/2,im.width*s,im.height*s);const t=tex(c);
-  if(bundled){w.real=u;w.realTex=t;if(w.custom)return}else{if(w.full&&w.full!==w.real)URL.revokeObjectURL(w.full);w.custom=1}
+  w.real=u;w.realTex=t;
   w.full=u;w.mesh.material.map=t;w.mesh.material.needsUpdate=true;if(stops[cur].i===i&&!$('sheet').hidden)fillSheet()};im.src=u}
-$('photo').onclick=()=>$('file').click();
-$('file').onchange=e=>{const f=e.target.files[0],s=stops[cur];if(!f||s.type!=='work')return;applyImg(s.i,f);saveImg(works[s.i].id,f);e.target.value=''};
-$('unphoto').onclick=()=>{const s=stops[cur];if(s.type!=='work')return;const w=works[s.i];if(w.full&&w.full!==w.real)URL.revokeObjectURL(w.full);w.full=w.real||null;w.mesh.material.map=w.realTex||w.gen;w.mesh.material.needsUpdate=true;w.custom=0;delImg(w.id);fillSheet()};
 
 /* ---------- GESTOS ---------- */
 const ptr=new Map();let down=null,pinch=0,lastMove=0;const ray=new THREE.Raycaster(),v2=new THREE.Vector2();
@@ -220,7 +208,7 @@ $('inNext').onclick=()=>{if(IN){IN.auto=false;inStep(IN.k+1)}};$('inPrev').oncli
 $('inside').addEventListener('pointermove',e=>{if(IN){IN.px=(e.clientX/innerWidth-.5)*-2;IN.py=(e.clientY/innerHeight-.5)*-2}});
 addEventListener('deviceorientation',e=>{if(IN&&e.gamma!=null){IN.px=Math.max(-1,Math.min(1,-e.gamma/25));IN.py=Math.max(-1,Math.min(1,-(e.beta-45)/25))}});
 /* imágenes reales incluidas en la página (img/<id>.jpg) */
-function loadBundled(){works.forEach((w,i)=>{if(w.k==='perdido')return;fetch('img/'+w.id+'.jpg').then(r=>r.ok?r.blob():null).then(b=>{if(b&&b.size>1000&&/^image\//.test(b.type))applyImg(i,b,true)}).catch(()=>{})})}
+function loadBundled(){works.forEach((w,i)=>{if(w.k==='perdido')return;fetch('img/'+w.id+'.jpg').then(r=>r.ok?r.blob():null).then(b=>{if(b&&b.size>1000&&/^image\//.test(b.type))applyImg(i,b)}).catch(()=>{})})}
 const fontsReady=Promise.race([document.fonts?document.fonts.load('700 30px Cinzel').then(()=>document.fonts.ready):Promise.resolve(),new Promise(r=>setTimeout(r,2500))]);
 
 /* ---------- INTRODUCCIÓN DEL REY ---------- */
