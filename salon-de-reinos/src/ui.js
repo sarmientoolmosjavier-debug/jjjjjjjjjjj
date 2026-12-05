@@ -187,7 +187,7 @@ function setEra(n,quiet){if(quiet){applyEra(n);fillEra(n);return}if(n===ERA){fil
   const f=$('flash');$('fy').textContent=EPOCHS[n].y;f.classList.add('on');
   setTimeout(()=>{applyEra(n);fillEra(n);if(narr)endIntro();
     st.mode='walk';A=null;cam.position.set(L/2-1.3,3.4,0);st.yaw=Math.PI/2;st.pitch=-.2;
-    setTimeout(()=>{f.classList.remove('on');fly(new THREE.Vector3([-L/2+9,7,-L/2+9,1.2,-L/2+10][n],EYE+.2,0),{yaw:Math.PI/2,pitch:[-.02,-.14,-.02,-.12,.02][n]},4200)},650)},380)}
+    setTimeout(()=>{f.classList.remove('on');fly(new THREE.Vector3([-L/2+9,7,-L/2+9,1.2,-L/2+10][n],EYE+.2,0),{yaw:n===2?-Math.PI/2:Math.PI/2,pitch:[-.02,-.14,-.02,-.12,.02][n]},4200)},650)},380)}
 function showEraInfo(ei){const [t,d]=EINFO[ei.n][ei.k];const p=$('epo');closeAll();hideCard();p.hidden=false;fillEra(ERA);$('ed').innerHTML='<b>'+(ei.k+1)+'. '+esc(t)+'</b><p>'+esc(d)+'</p>';$('ed').hidden=false;p.querySelector('.eb').scrollTop=0}
 $('bEpo').onclick=()=>{const p=$('epo');if(!p.hidden){p.hidden=true;return}closeAll();hideCard();p.hidden=false;fillEra(ERA)};
 $('epx').onclick=()=>{$('epo').hidden=true};
