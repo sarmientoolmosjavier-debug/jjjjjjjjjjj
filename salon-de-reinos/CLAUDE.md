@@ -28,7 +28,8 @@ Publicar: `npx netlify-cli deploy --dir=dist --prod`, o arrastrar `dist/` a app.
 
 - `head.html`: CSS y todo el marcado de la interfaz (carga, ficha `#card`, ficha completa `#sheet`, visor `#viewer` con lupa `#vdet`, vista «dentro del cuadro» `#inside`, subtítulos `#subs`, panel de épocas `#epo`, barra inferior).
 - `data.js`: contenido. `works[]` (27 obras: `id`, `k`, `wall`, `slot`/`win`, `d` en cm, textos `s`), `INTRO`, `MESAS`, `BALCON`, `VAULT`, `OUTRO`, `DETAILS` (lupa: `[x, y, título, texto]`, x e y de 0 a 1 sobre el lienzo) y `DL` (enlaces a la obra original).
-- `heraldry.js`: los 24 escudos dibujados en canvas.
+- `heraldry.js`: los 24 escudos dibujados en canvas y `ESC_FOTO`/`photoShield()`: los 12 que se ven en las fotos de la bóveda se cargan de `img/escudos/<id>.jpg` (recortes rectificados de fotos de Luis García «Zaqarbal», Commons, CC BY-SA 4.0); el dibujo queda como respaldo. `img/boveda/panel.jpg` es el panel central del techo, de la misma fuente.
+- `mapdata.js` y `map.js`: mapa de 1635 (Natural Earth) que se proyecta en el techo desde las fichas.
 - `engine.js`: escena Three.js r128 (sala, luces, texturas).
 - `paint.js`: evocaciones pintadas en canvas de cada cuadro y `build()`, que coloca las obras.
 - `holo.js`: holograma de Felipe IV (dibujo en canvas + shader).

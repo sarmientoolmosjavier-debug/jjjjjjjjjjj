@@ -61,6 +61,7 @@ section.sec{border-bottom:1px solid var(--line)}
 @media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .arm{scroll-margin-top:70px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--soft)}
+.arm .src{font-style:italic}
 .arm canvas{display:block;width:70%;max-width:150px;margin:0 auto 8px;height:auto}
 .arm h3{font-size:16px;text-align:center}
 .arm p{font-size:14px;margin:6px 0 0}
@@ -119,9 +120,11 @@ const W=id=>works.find(w=>w.id===id);
 $('retratosBody').innerHTML=['felipe4','isabel','baltasar','felipe3','margarita'].map(id=>entry(W(id),id)).join('');
 $('batallasBody').innerHTML=['sanmartin','rheinfelden','brisach','constanza','puertorico','sancristobal','bahia','genova','fleurus','juliers','breda','cadiz'].map(id=>entry(W(id),id)).join('');
 $('herculesBody').innerHTML=['h1','h2','h3','h4','h5','h6','h7','h8','h9','h10'].map(id=>entry(W(id),id)).join('');
-$('escudosIntro').innerHTML=`<h2>Los 24 escudos de la bóveda</h2><p class="lead">${esc(VAULT.lead)}</p>${secs(VAULT.s)}<p class="note">Los escudos se han dibujado a partir del blasón histórico de cada reino; donde los armoriales de la época no coinciden, se indica debajo. El orden en la bóveda es aproximado.</p><div class="links"><a href="${MODEL}#boveda">Verlos en la sala 3D</a></div>`;
+$('escudosIntro').innerHTML=`<h2>Los 24 escudos de la bóveda</h2><p class="lead">${esc(VAULT.lead)}</p>${secs(VAULT.s)}<p class="note">Doce escudos son <b>fotografías reales de la bóveda</b>: recortes con la perspectiva corregida de las fotos de ${esc(ESC_CRED)}. Los otros doce no se distinguen bien en ninguna foto disponible y se muestran <b>dibujados (reconstruidos)</b> a partir de su blasón histórico. Cada ficha indica cuál es cuál y, si lo pintado difiere del blasón habitual, se dice debajo. Las cartelas pintadas con el nombre de cada reino fijan el sitio de los fotografiados y también el de Navarra y Sicilia; el de los demás reconstruidos es aproximado. En el modelo 3D, el panel central del techo es la misma foto, rectificada.</p><div class="links"><a href="${MODEL}#boveda">Verlos en la sala 3D</a></div>`;
 const g=$('escudosGrid');for(const[id,name,bl,note]of ESCUDOS){const d=document.createElement('article');d.className='arm';d.id='escudo-'+id;const c=drawShield(id,300);c.setAttribute('role','img');c.setAttribute('aria-label','Escudo: '+name);d.appendChild(c);
-  d.insertAdjacentHTML('beforeend',`<h3>${esc(name)}</h3><p>${esc(bl)}</p>${note?`<p class="n">${esc(note)}</p>`:''}`);g.appendChild(d)}
+  const fo=ESC_FOTO[id],tag=fo?`<p class="n src">Foto de la bóveda: <a href="${escFotoURL(id)}">${esc(ESC_CRED)}</a>, recorte rectificado.</p>`:`<p class="n src">Reconstruido: dibujo a partir del blasón; no se distingue con claridad en las fotos.</p>`;
+  d.insertAdjacentHTML('beforeend',`<h3>${esc(name)}</h3><p>${esc(bl)}</p>${note?`<p class="n">${esc(note)}</p>`:''}${tag}`);g.appendChild(d);
+  photoShield(id,300,pc=>{pc.setAttribute('role','img');pc.setAttribute('aria-label','Escudo de '+name+' (foto de la bóveda)');c.replaceWith(pc)})}
 $('mobBody').innerHTML=`<h2>Mobiliario y arquitectura</h2>`+card(MESAS,'mesas')+card(BALCON,'balcon');
 $('epiBody').innerHTML=card(OUTRO,'epilogo',1);
 const SRC=[['Museo del Prado, Enciclopedia: «Salón de Reinos»','https://www.museodelprado.es/aprende/enciclopedia/voz/salon-de-reinos/03fd727a-703a-4032-9df6-92a045c76be5'],
@@ -135,7 +138,8 @@ const SRC=[['Museo del Prado, Enciclopedia: «Salón de Reinos»','https://www.m
  ['Xunta de Galicia: el escudo de Galicia','https://www.xunta.gal/es/o-escudo'],
  ['«Un escudo eucarístico» (las cruces del escudo de Galicia en el siglo XVII)','https://es.catholic.net/op/articulos/720/cat/1050/un-escudo-eucaristico.html'],
  ['Escudo del Reino de Jaén (Wikimedia)','https://en.wikipedia.org/wiki/File:Coat_of_Arms_of_the_Realm_of_Jaen.svg'],
- ['Fichas de cada obra en el Museo del Prado y Wikimedia Commons','https://www.museodelprado.es/coleccion']];
+ ['Fichas de cada obra en el Museo del Prado y Wikimedia Commons','https://www.museodelprado.es/coleccion'],
+ ['Fotos de la bóveda usadas para los escudos y la textura del techo: Luis García (Zaqarbal), «Salón de Reinos (Madrid) 14, 15 y 20», Wikimedia Commons, licencia CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Sal%C3%B3n_de_Reinos_(Madrid)_15.jpg']];
 $('src').innerHTML=SRC.map(([t,u])=>`<li><a href="${esc(u)}">${esc(t)}</a></li>`).join('')+
  `<li>Jonathan Brown y John H. Elliott, <i>Un palacio para el rey. El Buen Retiro y la corte de Felipe IV</i>, Taurus, 2003.</li><li>John H. Elliott, «Historia y mito en el Salón de Reinos», 2003.</li><li>Catálogo <i>El Palacio del Rey Planeta. Felipe IV y el Buen Retiro</i>, Museo del Prado, 2005.</li>`;
 
