@@ -293,3 +293,17 @@ const mesas=[];
  const at=tex(drawShield('aragon',128));lionBases.forEach(b=>{const sm=new THREE.Mesh(new THREE.PlaneGeometry(.3,.4),std({map:at,transparent:true,alphaTest:.3,metalness:.3,roughness:.4}));
    const base=new THREE.Matrix4().compose(b.p,new THREE.Quaternion().setFromEuler(new THREE.Euler(0,b.ry-Math.PI/2,0)),one);const pos=new THREE.Vector3(.3,.98,0).applyMatrix4(base);sm.position.copy(pos);sm.rotation.y=b.ry;S.add(sm);mesas.push(sm)});
  mesas.forEach(o=>o.userData.place='mesas')}
+
+/* dedicatoria de los autores: cartela sobre la puerta del muro oeste (el hueco libre; en el muro este va Baltasar Carlos) */
+function addDedication(){const Wd=1200,Hd=520,c=canv(Wd,Hd),g=c.getContext('2d');
+  g.fillStyle='#6b4a22';g.fillRect(0,0,Wd,Hd);g.fillStyle='#c9a14e';g.fillRect(14,14,Wd-28,Hd-28);g.fillStyle='#4a3216';g.fillRect(30,30,Wd-60,Hd-60);
+  const gr=g.createLinearGradient(0,0,0,Hd);gr.addColorStop(0,'#f6eedb');gr.addColorStop(1,'#eadcbc');g.fillStyle=gr;g.fillRect(40,40,Wd-80,Hd-80);
+  noise(g,Wd,Hd,1400,'dedicatoria','120,90,50','255,252,240');
+  g.strokeStyle='#b8924a';g.lineWidth=3;g.strokeRect(62,62,Wd-124,Hd-124);
+  g.textAlign='center';g.textBaseline='middle';g.fillStyle='#3a2a18';
+  g.font='700 92px Cinzel, Georgia, serif';g.fillText('De Pedro y Javier',Wd/2,170);
+  g.font='500 74px Cinzel, Georgia, serif';g.fillStyle='#8a2a22';g.fillText('para Víctor',Wd/2,280);
+  g.font='italic 64px Georgia, serif';g.fillStyle='#4a3a28';g.fillText('Esperemos que te guste',Wd/2,385);
+  g.fillStyle='#b8924a';for(const x of[Wd/2-300,Wd/2+300]){g.beginPath();g.arc(x,280,7,0,7);g.fill()}
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.04),std({map:tex(c),roughness:.6,emissive:0xffffff,emissiveIntensity:.18}));m.material.emissiveMap=m.material.map;
+  put(m,'W',0,4.55,.05);return m}

@@ -241,7 +241,7 @@ function endIntro(silent){const run=narr;narr=null;if(run)clearTimeout(run.timer
 $('skip').onclick=()=>endIntro();$('voz').onclick=()=>setVoz(!voz);
 $('vozOn').onchange=e=>setVoz(e.target.checked);
 
-fontsReady.then(()=>{build();requestAnimationFrame(loop);setTimeout(loadBundled,400);
+fontsReady.then(()=>{build();addDedication();requestAnimationFrame(loop);setTimeout(loadBundled,400);
   const hk=stops.findIndex(s=>hid(s)===location.hash.slice(1));
   addEventListener('hashchange',()=>{const k=stops.findIndex(s=>hid(s)===location.hash.slice(1));if(k>=0&&k!==cur)toStop(k)});
   if(hk>0){$('load').remove();introDur=0;cam.position.set(L/2-2.4,EYE,0);st.pitch=.05;toStop(hk);return}
